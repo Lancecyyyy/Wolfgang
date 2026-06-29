@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wolfgang's Steakhouse — Shanghai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;0,700;0,900;1,500&family=Oswald:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-mark">W</div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- CURSOR GLOW -->
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button id="modeToggle" class="mode-toggle" aria-label="Toggle Gold Hour mode">
+  <span class="mode-icon">☼</span> Gold Hour
+</button>
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="nav-w">W</span>
+    <span class="nav-word">WOLFGANG'S</span>
+  </div>
+
+  <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home"><span>Home</span></a>
+    <a href="#cuts"><span>The Cuts</span></a>
+    <a href="#heritage"><span>Heritage</span></a>
+    <a href="#reserve"><span>Reserve</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-photo" id="heroPhoto">
+    <img src="front.webp" alt="Wolfgang's Steakhouse storefront, Shanghai">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="logo-lockup">
+      <span class="w-mark">W</span>
+      <h1 class="wordmark"><span>WOLFGANG'S</span></h1>
+      <p class="sub-wordmark"><span class="rule"></span>STEAKHOUSE<span class="rule"></span></p>
+      <p class="tagline-tiny">BY WOLFGANG ZWIENER</p>
+    </div>
+
+    <p class="hero-sub">Dry-aged USDA Prime, the old-fashioned way &mdash; now plated beneath Laoximen's neon, in a restored Shanghai villa.</p>
+    <a href="#reserve" class="btn-primary"><span>Reserve a Table</span></a>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
+</header>
+
+<div class="awning-rule"></div>
+
+<section id="cuts" class="cuts reveal">
+  <p class="eyebrow center">Dry-Aged &middot; 28 Days &middot; USDA Prime</p>
+  <h2 class="section-title">The Cuts</h2>
+
+  <div class="cut-cards">
+
+    <div class="card" data-tilt style="--i:0">
+      <span class="badge">Best Seller</span>
+      <button class="card-img-wrap" data-lightbox="front.webp" aria-label="View larger photo of Porterhouse for Two">
+        <img src="1.webp" alt="Porterhouse for Two">
+      </button>
+      <div class="card-body">
+        <h3>Porterhouse for Two</h3>
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="desc">Strip and filet on the bone, carved tableside.</p>
+        <p class="price">¥1,980</p>
+      </div>
+    </div>
+
+    <div class="card" data-tilt style="--i:1">
+      <button class="card-img-wrap" data-lightbox="3.jpg" aria-label="View larger photo of New York Strip">
+        <img src="3.jpg" alt="New York Strip">
+      </button>
+      <div class="card-body">
+        <h3>New York Strip</h3>
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="desc">16oz, dry-aged for a deep, mineral finish.</p>
+        <p class="price">¥698</p>
+      </div>
+    </div>
+
+    <div class="card" data-tilt style="--i:2">
+      <button class="card-img-wrap" data-lightbox="2.webp" aria-label="View larger photo of Thick-Cut Bacon">
+        <img src="2.webp" alt="Thick-Cut Bacon">
+      </button>
+      <div class="card-body">
+        <h3>Thick-Cut Bacon</h3>
+        <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+        <p class="desc">An inch thick, smoked low and slow.</p>
+        <p class="price">¥168</p>
+      </div>
+    </div>
+
+    <div class="card" data-tilt style="--i:3">
+      <button class="card-img-wrap" data-lightbox="sea.jpg" aria-label="View larger photo of Seafood Platter">
+        <img src="sea.jpg" alt="Seafood Platter">
+      </button>
+      <div class="card-body">
+        <h3>Seafood Platter</h3>
+        <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+        <p class="desc">Lobster, king prawn, and crab over ice.</p>
+        <p class="price">¥528</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="awning-rule"></div>
+
+<section id="heritage" class="heritage reveal">
+  <button class="heritage-photo" data-lightbox="yes.jpg" aria-label="View larger photo of the Shanghai villa">
+    <img src="yes.jpg" alt="The restored Shanghai villa near Laoximen">
+  </button>
+  <div class="heritage-text">
+    <p class="eyebrow">Since 2004</p>
+    <h2 class="section-title left">A Headwaiter's Steakhouse</h2>
+    <p>
+      Wolfgang Zwiener spent over forty years as headwaiter at Peter Luger
+      before opening his own room on Park Avenue. The formula never changed:
+      USDA Prime beef, dry-aged on the bone, served without ceremony.
+    </p>
+    <p>
+      The Shanghai house carries that same formula into a restored
+      two-story villa near Laoximen &mdash; brick the color locals call
+      "Wolfgang Red," lit by neon after dark, run with old New York
+      discipline.
+    </p>
+    <div class="fact-strip">
+      <div class="fact"><span class="fact-num" data-count="34">0</span><span class="fact-label">Houses Worldwide</span></div>
+      <div class="fact"><span class="fact-num" data-count="28">0</span><span class="fact-label">Days Dry-Aged</span></div>
+      <div class="fact"><span class="fact-num" data-count="2004" data-no-comma="1">0</span><span class="fact-label">Park Avenue, NYC</span></div>
+      <div class="fact"><span class="fact-num" data-count="2018" data-no-comma="1">0</span><span class="fact-label">Arrived in Shanghai</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="awning-rule"></div>
+
+<section id="reserve" class="reserve reveal">
+  <div class="reserve-info">
+    <p class="eyebrow">Visit Us</p>
+    <h2 class="section-title left">Reservations</h2>
+    <p class="status-pill" id="openStatus"><span class="status-dot"></span><span id="openStatusText">Checking hours&hellip;</span></p>
+    <p class="addr">20 Yancheng Lu, Huangpu District<br>Near Laoximen Station, Exit 7<br>Shanghai, China</p>
+    <p class="addr">+86 21 6656 6101<br>Open daily, 10:30 AM &ndash; 10:30 PM (Shanghai time)</p>
+  </div>
+  <form class="reserve-form" id="reserveForm">
+    <div class="field"><input type="text" placeholder=" " required id="fName"><label for="fName">Full Name</label></div>
+    <div class="field"><input type="email" placeholder=" " required id="fEmail"><label for="fEmail">Email Address</label></div>
+    <div class="field"><input type="text" placeholder=" " id="fParty"><label for="fParty">Party Size &amp; Preferred Time</label></div>
+    <div class="field"><textarea placeholder=" " rows="3" id="fNotes"></textarea><label for="fNotes">Notes for the host</label></div>
+    <button type="submit" class="btn-primary"><span>Send Request</span></button>
+  </form>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-logo">
+    <span class="nav-w">W</span>
+    <span class="nav-word">WOLFGANG'S</span>
+  </div>
+  <p>&copy; 2026 Wolfgang's Steakhouse &mdash; Shanghai. All Rights Reserved.</p>
+  <p class="disclaimer">Student concept design for academic purposes &mdash; not an official Wolfgang's Steakhouse website.</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image">&times;</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<script>
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- LOADER ---------- */
+  const loader = document.getElementById('loader');
+  const finishLoad = () => {
+    loader.classList.add('loader-done');
+    document.body.classList.add('loaded');
+    setTimeout(() => loader.remove(), 700);
+  };
+  if (reduced) {
+    finishLoad();
+  } else {
+    window.addEventListener('load', () => setTimeout(finishLoad, 600));
+    setTimeout(finishLoad, 2500); // safety fallback
+  }
+
+  /* ---------- NAV SCROLL STATE + PROGRESS ---------- */
+  const nav = document.getElementById('navbar');
+  const progress = document.getElementById('scrollProgress');
+  const backToTop = document.getElementById('backToTop');
+
+  function onScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progress.style.transform = `scaleX(${pct / 100})`;
+    backToTop.classList.toggle('visible', window.scrollY > 500);
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- MODE TOGGLE ---------- */
+  const toggle = document.getElementById('modeToggle');
+  toggle.addEventListener('click', () => {
+    document.body.classList.toggle('gold-hour');
+    const isGold = document.body.classList.contains('gold-hour');
+    toggle.querySelector('.mode-icon').textContent = isGold ? '☾' : '☼';
+    toggle.lastChild.textContent = isGold ? ' Midnight' : ' Gold Hour';
+  });
+
+  /* ---------- MOBILE MENU ---------- */
+  const burger = document.getElementById('navBurger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ---------- SCROLL REVEAL ---------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* ---------- COUNT-UP STATS ---------- */
+  const counters = document.querySelectorAll('[data-count]');
+  function animateCount(el) {
+    const target = parseInt(el.dataset.count, 10);
+    const noComma = el.dataset.noComma === '1';
+    const duration = 1100;
+    const start = performance.now();
+    const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+    function tick(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = easeOutExpo(t);
+      const value = Math.round(target * eased);
+      el.textContent = noComma ? value : value.toLocaleString();
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    if (reduced) {
+      el.textContent = noComma ? target : target.toLocaleString();
+    } else {
+      requestAnimationFrame(tick);
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const countIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          countIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach((el) => countIO.observe(el));
+  } else {
+    counters.forEach((el) => animateCount(el));
+  }
+
+  /* ---------- MAGNETIC CARD TILT ---------- */
+  if (!reduced) {
+    document.querySelectorAll('[data-tilt]').forEach((card) => {
+      let frame = null;
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          card.style.transform =
+            `perspective(700px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 10).toFixed(2)}deg) translateY(-8px)`;
+        });
+      });
+      card.addEventListener('mouseleave', () => {
+        if (frame) cancelAnimationFrame(frame);
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* ---------- CURSOR GLOW ---------- */
+  const glow = document.getElementById('cursorGlow');
+  if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+    let gx = window.innerWidth / 2, gy = window.innerHeight / 2;
+    let tx = gx, ty = gy;
+    window.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+    function loop() {
+      gx += (tx - gx) * 0.12;
+      gy += (ty - gy) * 0.12;
+      glow.style.transform = `translate(${gx}px, ${gy}px)`;
+      requestAnimationFrame(loop);
+    }
+    loop();
+  } else {
+    glow.style.display = 'none';
+  }
+
+  /* ---------- HERO PARALLAX ---------- */
+  const heroPhoto = document.getElementById('heroPhoto');
+  if (!reduced) {
+    document.addEventListener('scroll', () => {
+      const y = Math.min(window.scrollY, window.innerHeight);
+      heroPhoto.style.transform = `translateY(${y * 0.25}px) scale(${1 + y * 0.0002})`;
+    }, { passive: true });
+  }
+
+  /* ---------- FLOATING LABELS ---------- */
+  document.querySelectorAll('.field input, .field textarea').forEach((field) => {
+    const sync = () => field.classList.toggle('has-value', field.value.trim() !== '');
+    field.addEventListener('input', sync);
+    sync();
+  });
+
+  /* ---------- LIGHTBOX ---------- */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(src, alt) {
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-lightbox]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const src = trigger.getAttribute('data-lightbox');
+      const alt = trigger.querySelector('img')?.alt || '';
+      openLightbox(src, alt);
+    });
+  });
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+  /* ---------- LIVE OPEN/CLOSED STATUS (Shanghai time) ---------- */
+  function updateOpenStatus() {
+    const statusEl = document.getElementById('openStatus');
+    const textEl = document.getElementById('openStatusText');
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Shanghai',
+        hour: 'numeric',
+        minute: 'numeric',
+        hourCycle: 'h23'
+      }).formatToParts(new Date());
+      const hour = parseInt(parts.find(p => p.type === 'hour').value, 10);
+      const minute = parseInt(parts.find(p => p.type === 'minute').value, 10);
+      const minutesNow = hour * 60 + minute;
+      const openMin = 10 * 60 + 30;
+      const closeMin = 22 * 60 + 30;
+      const isOpen = minutesNow >= openMin && minutesNow < closeMin;
+      statusEl.classList.toggle('is-open', isOpen);
+      statusEl.classList.toggle('is-closed', !isOpen);
+      textEl.textContent = isOpen ? 'Open now \u2014 Shanghai time' : 'Closed now \u2014 opens 10:30 AM Shanghai time';
+    } catch (err) {
+      textEl.textContent = 'Open daily, 10:30 AM \u2013 10:30 PM (Shanghai time)';
+    }
+  }
+  updateOpenStatus();
+  setInterval(updateOpenStatus, 60000);
+
+  /* ---------- TOAST ---------- */
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
+  }
+
+  /* ---------- RESERVATION FORM (static — no backend) ---------- */
+  const form = document.getElementById('reserveForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('fName').value.trim();
+    showToast(name ? `Thank you, ${name} — your request has been noted.` : 'Thank you — your request has been noted.');
+    form.reset();
+    document.querySelectorAll('.field input, .field textarea').forEach((f) => f.classList.remove('has-value'));
+  });
+})();
+</script>
+
+</body>
+</html>
